@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHEROZ SHOP</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:
+ radial-gradient(ellipse at 20% 10%,#25204d,transparent 45%),
+ radial-gradient(ellipse at 90% 65%,#123a52,transparent 50%),
+ linear-gradient(150deg,#090d1c,#101327,#090c18);
+ color:white;font-family:Arial,sans-serif;
+ min-height:100vh;padding-bottom:105px;
+}
+header{
+ position:sticky;top:0;z-index:5;
+ display:flex;justify-content:space-between;
+ align-items:center;padding:18px;
+ background:#101322eF;
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid #37335b;
+}
+.logo{font-size:22px;font-weight:900;color:#b39aff}
+.iconbtn{
+ background:#1b2038;border:1px solid #414567;
+ border-radius:50%;width:45px;height:45px;
+ color:white;font-size:20px;
+}
+main{max-width:650px;margin:auto;padding:16px}
+.panel{
+ background:#171c30;border:1px solid #353d5a;
+ border-radius:20px;padding:17px;margin-bottom:17px;
+}
+.hero{
+ text-align:center;padding:30px 10px;
+ background:linear-gradient(140deg,#282153,#102b49);
+ border:1px solid #6551a0;border-radius:22px;
+ position:relative;overflow:hidden;
+}
+.hero h1{color:#c3a5ff;font-size:30px}
+.hero p{color:#c1c9e7}
+.hero .snowtitle{font-size:38px}
+h2{font-size:21px}
+input{
+ width:100%;padding:15px;background:#0e1426;
+ border:1px solid #414b70;border-radius:12px;
+ color:white;margin-top:9px;font-size:16px;
+}
+button{cursor:pointer}
+.primary{
+ background:linear-gradient(110deg,#6250e9,#a06aff);
+ color:white;border:0;border-radius:13px;
+ padding:14px;font-weight:bold;
+}
+.full{width:100%;margin-top:12px}
+.games{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+.game{
+ text-align:center;background:#171e33;
+ border:1px solid #4b4c80;border-radius:17px;padding:13px;
+}
+.game .picture{font-size:42px}
+.game.active{border:2px solid #a18aff}
+.products{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.product{
+ background:#191e35;border:1px solid #41476d;
+ border-radius:17px;text-align:center;padding:16px 9px;
+}
+.gem{font-size:38px}
+.price{color:#b99cff;font-weight:bold;margin:9px}
+.product button{width:100%}
+.item{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;padding:13px 0;border-bottom:1px solid #3a405e;
+}
+.muted{color:#aeb6d1;font-size:13px}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ z-index:10;margin:auto;max-width:650px;
+ display:grid;grid-template-columns:repeat(5,1fr);
+ align-items:center;text-align:center;
+ background:#191d30ed;backdrop-filter:blur(18px);
+ border:1px solid #454766;border-radius:30px 30px 0 0;
+ padding:12px 5px calc(12px + env(safe-area-inset-bottom));
+}
+nav button{
+ background:none;border:0;color:#a9adc3;
+ font-size:12px;
+}
+nav button span{display:block;font-size:23px;margin-bottom:4px}
+nav button.active{color:#a58aff}
+nav .plus{
+ width:58px;height:58px;border-radius:50%;
+ background:linear-gradient(140deg,#5147f2,#a45fff);
+ color:white;font-size:31px;
+ border:5px solid #171d32;
+ margin-top:-28px;
+}
+.page{display:none}
+.page.active{display:block}
+#snow{
+ position:fixed;inset:0;pointer-events:none;
+ z-index:8;overflow:hidden;
+}
+.flake{
+ position:absolute;top:-20px;color:white;
+ opacity:.8;animation:fall linear infinite;
+ text-shadow:0 0 8px #b5d8ff;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+footer{text-align:center;color:#8c94b5;padding:20px}
+</style>
+</head>
+<body>
+
+<div id="snow"></div>
+
+<header>
+ <div class="logo">❄ SHEROZ SHOP</div>
+ <div>
+  <button class="iconbtn" onclick="show('cart')">🛒</button>
+  <button class="iconbtn" onclick="show('profile')">♙</button>
+ </div>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="snowtitle">❄️ 🎄 ❄️</div>
+  <h1>SHEROZ SHOP</h1>
+  <h2>FREE FIRE 💎</h2>
+  <p>Новогоднее пополнение алмазов</p>
+  <button class="primary" onclick="show('catalog')">
+   КУПИТЬ АЛМАЗЫ →
+  </button>
+ </div>
+
+ <div class="panel">
+  <h2>💰 Баланс</h2>
+  <strong id="balance">0,00 TJS</strong>
+  <p class="muted">Демо-баланс магазина</p>
+ </div>
+
+ <h2>🎮 Игры</h2>
+ <div class="games">
+  <div class="game active">
+   <div class="picture">🔥</div>
+   <b>Free Fire</b>
+  </div>
+ </div>
+
+ <h2>💎 Популярные пакеты</h2>
+ <div id="homeProducts" class="products"></div>
+</section>
+
+<section id="catalog" class="page">
+ <h2>💎 Каталог Free Fire</h2>
+ <div class="panel">
+  <label>Player ID</label>
+  <input id="player" placeholder="Введи игровой ID"
+  inputmode="numeric">
+  <p class="muted">Проверь игровой ID перед заказом.</p>
+ </div>
+ <div id="products" class="products"></div>
+</section>
+
+<section id="cart" class="page">
+ <h2>🛒 Корзина</h2>
+ <div class="panel">
+  <div id="cartItems">Корзина пустая</div>
+  <h2 id="total">0 TJS</h2>
+  <button class="primary full" onclick="checkout()">
+   ОФОРМИТЬ ЗАКАЗ
+  </button>
+  <p class="muted">Dushanbe City: демонстрационный режим, платежи не принимаются.</p>
+ </div>
+</section>
+
+<section id="chats" class="page">
+ <h2>💬 Чаты</h2>
+ <div class="panel">
+  <h3>SHEROZ SHOP</h3>
+  <p class="muted">Демонстрационная страница поддержки.</p>
+  <p>Для связи с магазином добавим официальный контакт после запуска.</p>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <h2>♙ Профиль</h2>
+ <div class="panel">
+  <h3>Пользователь</h3>
+  <p>Мои заказы: <b id="orderCount">0</b></p>
+  <button class="primary full" onclick="show('cart')">
+   Моя корзина
+  </button>
+ </div>
+ <div class="panel">
+  <h3>👑 Администратор</h3>
+  <button class="primary full" onclick="adminLogin()">
+   Войти в админ-панель
+  </button>
+ </div>
+</section>
+
+<section id="admin" class="page">
+ <h2>👑 SHEROZ ADMIN</h2>
+ <div class="panel">
+  <h3>Заказы</h3>
+  <div id="orders">Заказов пока нет</div>
+ </div>
+</section>
+
+<footer>SHEROZ SHOP © 2026<br>Free Fire Diamond Store</footer>
+</main>
+
+<nav>
+ <button class="active" onclick="show('home',this)">
+  <span>⌂</span>Главная
+ </button>
+ <button onclick="show('catalog',this)">
+  <span>▦</span>Каталог
+ </button>
+ <button class="plus" onclick="show('catalog',this)">+</button>
+ <button onclick="show('chats',this)">
+  <span>▢</span>Чаты
+ </button>
+ <button onclick="show('profile',this)">
+  <span>♙</span>Профиль
+ </button>
+</nav>
+
+<script>
+const products=[
+ {name:"100 алмазов",price:10},
+ {name:"310 алмазов",price:25},
+ {name:"520 алмазов",price:40},
+ {name:"1060 алмазов",price:75},
+ {name:"2180 алмазов",price:145},
+ {name:"5600 алмазов",price:350}
+];
+
+let cart=[];
+let orders=[];
+
+function show(id,btn){
+ document.querySelectorAll('.page').forEach(p=>
+  p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>
+  b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function card(p,i){
+ return `<div class="product">
+ <div class="gem">💎</div>
+ <b>${p.name}</b>
+ <div class="price">${p.price} TJS</div>
+ <button class="primary" onclick="add(${i})">КУПИТЬ</button>
+ </div>`;
+}
+
+function renderProducts(){
+ document.getElementById('products').innerHTML=
+ products.map(card).join('');
+ document.getElementById('homeProducts').innerHTML=
+ products.slice(0,4).map(card).join('');
+}
+
+function add(i){
+ cart.push(products[i]);
+ renderCart();
+ alert('Добавлено в корзину!');
+}
+
+function renderCart(){
+ document.getElementById('cartItems').innerHTML=
+ cart.length?cart.map((p,i)=>`
+ <div class="item">
+ <span>💎 ${p.name}<br><small>${p.price} TJS</small></span>
+ <button class="primary" onclick="removeItem(${i})">Удалить</button>
+ </div>`).join(''):'Корзина пустая';
+ document.getElementById('total').textContent=
+ cart.reduce((s,p)=>s+p.price,0)+' TJS';
+}
+
+function removeItem(i){
+ cart.splice(i,1);
+ renderCart();
+}
+
+function checkout(){
+ const player=document.getElementById('player').value.trim();
+ if(!/^\d{6,15}$/.test(player)){
+  alert('Проверь Player ID!');
+  show('catalog');
+  return;
+ }
+ if(!cart.length){
+  alert('Корзина пустая!');
+  return;
+ }
+ orders.push({
+  player,
+  items:cart.map(p=>p.name).join(', '),
+  total:cart.reduce((s,p)=>s+p.price,0),
+  status:'Демо-заказ'
+ });
+ cart=[];
+ renderCart();
+ renderOrders();
+ document.getElementById('orderCount').textContent=orders.length;
+ alert('Демо-заказ создан. Реальное пополнение пока не подключено.');
+ show('home');
+}
+
+function adminLogin(){
+ const password=prompt('Пароль демо-админки:');
+ if(password==='SHEROZ2026'){
+  show('admin');
+  renderOrders();
+ }else alert('Неверный пароль!');
+}
+
+function renderOrders(){
+ document.getElementById('orders').innerHTML=
+ orders.length?orders.map((o,i)=>`
+ <div class="panel">
+ <b>Заказ №${i+1}</b>
+ <p>Player ID: ${o.player}</p>
+ <p>${o.items}</p>
+ <p>${o.total} TJS</p>
+ <p class="muted">${o.status}</p>
+ </div>`).join(''):'Заказов пока нет';
+}
+
+// Падающие снежинки
+const snow=document.getElementById('snow');
+for(let i=0;i<45;i++){
+ const f=document.createElement('span');
+ f.className='flake';
+ f.textContent=Math.random()>.5?'❄':'•';
+ f.style.left=Math.random()*100+'%';
+ f.style.fontSize=(8+Math.random()*14)+'px';
+ f.style.animationDuration=(6+Math.random()*12)+'s';
+ f.style.animationDelay=(-Math.random()*15)+'s';
+ snow.appendChild(f);
+}
+
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
+<div class="panel">
+  <h2>🆔 FREE FIRE ID</h2>
+  <input id="player" placeholder="Введи Player ID">
+  <button class="primary full" onclick="checkPlayer()">
+    ПРОВЕРИТЬ ID
+  </button>
+  <div id="playerInfo"></div>
+</div>
+
+<script>
+async function checkPlayer(){
+ const id=document.getElementById('player').value.trim();
+ const info=document.getElementById('playerInfo');
+
+ if(!/^\d{6,15}$/.test(id)){
+   info.textContent="❌ Проверь Player ID";
+   return;
+ }
+
+ info.textContent="⏳ Проверяем игрока...";
+
+ try {
+   const response=await fetch(
+     `/api/freefire/player?uid=${encodeURIComponent(id)}`
+   );
+
+   if(!response.ok) throw new Error();
+
+   const data=await response.json();
+
+   if(!data.nickname) throw new Error();
+
+   info.innerHTML=`
+     <div class="panel">
+       <span style="color:#65e6a1">✓ ID найден</span>
+       <h3>👤 ${escapeText(data.nickname)}</h3>
+       <p>Player ID: ${id}</p>
+     </div>`;
+ } catch(e) {
+   info.textContent="Не удалось проверить ID. Попробуй позже.";
+ }
+}
+
+function escapeText(s){
+ const el=document.createElement('span');
+ el.textContent=String(s);
+ return el.innerHTML;
+}
+</script>
