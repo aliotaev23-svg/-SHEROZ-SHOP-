@@ -385,8 +385,8 @@ async function checkPlayer(){
 
  try {
    const response=await fetch(
-     `/api/freefire/player?uid=${encodeURIComponent(id)}`
-   );
+  `https://sheroz-shop.onrender.com/api/player/${encodeURIComponent(id)}`
+);
 
    if(!response.ok) throw new Error();
 
