@@ -519,60 +519,44 @@ function escapeText(s){
  return el.innerHTML;
 }
 </script>
-<div style="text-align:center;margin:15px;">
-  <button id="musicBtn" class="primary">
-    🎄 Включить зимнюю музыку
-  </button>
-</div>
+<!-- Кнопка управления музыкой -->
+<button id="musicBtn" style="
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    padding: 12px 20px;
+    background-color: #1e90ff;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+">
+    🎵 Включить музыку
+</button>
 
+<!-- Аудиоплеер (скрытый) -->
+<audio id="bgMusic" loop>
+    <source src="belyj-sneg.mp3" type="audio/mpeg">
+    Ваш браузер не поддерживает аудио.
+</audio>
+
+<!-- Скрипт работы кнопки -->
 <script>
-let audio;
-let playing = false;
-let timer;
-let i = 0;
+    const music = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicBtn');
 
-const melody = [
-  784, 988, 1175, 988, 784, 659,
-  784, 988, 1046, 988, 880, 784,
-  659, 784, 880, 988, 880, 784
-];
-
-document.getElementById("musicBtn").onclick = async function() {
-  if (playing) {
-    clearInterval(timer);
-    await audio.close();
-    playing = false;
-    this.textContent = "🎄 Включить зимнюю музыку";
-    return;
-  }
-
-  audio = new (window.AudioContext || window.webkitAudioContext)();
-  await audio.resume();
-  playing = true;
-  i = 0;
-
-  function note() {
-    if (!playing) return;
-
-    const osc = audio.createOscillator();
-    const gain = audio.createGain();
-
-    osc.type = "sine";
-    osc.frequency.value = melody[i];
-
-    gain.gain.setValueAtTime(0.0001, audio.currentTime);
-    gain.gain.linearRampToValueAtTime(0.07, audio.currentTime + 0.04);
-    gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.5);
-
-    osc.connect(gain);
-    gain.connect(audio.destination);
-    osc.start();
-    osc.stop(audio.currentTime + 0.55);
-
-    i = (i + 1) % melody.length;
-  }
-
-  note();
-  timer = setInterval(note, 500);
-  this.textContent = "🔇 Выключить музыку";
-};
+    btn.addEventListener('click', function() {
+        if (music.paused) {
+            music.play();
+            btn.textContent = '⏸ Выключить музыку';
+            btn.style.backgroundColor = '#ff4757';
+        } else {
+            music.pause();
+            btn.textContent = '🎵 Включить музыку';
+            btn.style.backgroundColor = '#1e90ff';
+        }
+    });
+</script>
