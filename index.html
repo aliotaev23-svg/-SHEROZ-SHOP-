@@ -519,3 +519,61 @@ function escapeText(s){
  return el.innerHTML;
 }
 </script>
+<div style="text-align:center; margin:15px;">
+  <button id="musicBtn" style="
+    background:linear-gradient(135deg,#087cff,#00d4ff);
+    color:white;
+    padding:14px 22px;
+    border:0;
+    border-radius:12px;
+    font-size:16px;">
+    🎄 Включить новогоднюю музыку
+  </button>
+</div>
+
+<script>
+let audio;
+let playing = false;
+let timer;
+
+const notes = [
+  523,659,784,659,587,698,880,698,
+  523,659,784,1046,880,784,659,523
+];
+
+document.getElementById("musicBtn").onclick = function() {
+  if (playing) {
+    clearInterval(timer);
+    audio.close();
+    playing = false;
+    this.textContent = "🎄 Включить новогоднюю музыку";
+    return;
+  }
+
+  audio = new (window.AudioContext || window.webkitAudioContext)();
+  playing = true;
+  let i = 0;
+
+  function playNote() {
+    if (!playing) return;
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+
+    osc.type = "sine";
+    osc.frequency.value = notes[i];
+    gain.gain.setValueAtTime(0.08, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.3);
+
+    osc.connect(gain);
+    gain.connect(audio.destination);
+    osc.start();
+    osc.stop(audio.currentTime + 0.3);
+
+    i = (i + 1) % notes.length;
+  }
+
+  playNote();
+  timer = setInterval(playNote, 350);
+  this.textContent = "🔇 Выключить музыку";
+};
+</script>
