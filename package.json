@@ -1,0 +1,13 @@
+
+{
+  "name": "sheroz-shop-api",
+  "version": "1.0.0",
+  "description": "Free Fire Player ID lookup server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
